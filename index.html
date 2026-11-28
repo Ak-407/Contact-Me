@@ -1,49 +1,115 @@
-<html>
-    <head>
-        <link rel="stylesheet" href="index.css">
-        <link href="https://fonts.googleapis.com/css2?family=Paytone+One&display=swap" rel="stylesheet">
-        <title>Contact Me</title>
-    </head>
-    <body>
-<div class="wrapper centered">
-  <article class="letter">
-    <div class="side">
-      <h1>Contact us</h1>
-
-
-
-      <form action="/" method="post" >
-      <p>
-        <textarea placeholder="Your message" name="messege"></textarea>
-      </p>
+<!doctype html>
+<html lang="en" data-delivery="email">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8e7d8">
+  <meta name="description" content="Keep a personal address book, find your favorite contacts and write a note to Amaan Iqbal.">
+  <title>Contact Me · Amaan Iqbal</title>
+  <link rel="stylesheet" href="./public/index.css">
+  <script defer src="./public/contacts.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to address book</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#main">
+        <span class="address-mark" aria-hidden="true"></span>
+        Contact Me
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#directory">Directory</a>
+        <a href="#message">Message Amaan</a>
+        <a class="portfolio-link" href="https://miramaan.vercel.app/#projects">Portfolio <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
-    <div class="side">
-      <p>
-        <input type="text" placeholder="Your name 🎖️" name="name" >
-      </p>
-      <p>
-        <input type="email" placeholder="Your email 🎖️" name="email" >
-      </p>
-      <p>
-        <button id="sendLetter" onclick="myFunction()">Send</button>
-       
-    
+  </header>
 
-
-      </p>
+  <main id="main" class="shell">
+    <div class="intro">
+      <div>
+        <h1>Address <em>book.</em></h1>
+        <p>Keep your contacts on this device, or send Amaan a note.</p>
+      </div>
+      <div class="card-stack" aria-hidden="true">
+        <div class="back-card"></div>
+        <div class="front-card"><i class="card-portrait"></i><i class="card-lines"></i></div>
+      </div>
     </div>
-  </article>
-  <div class="envelope front"></div>
-  <div class="envelope back"></div>
-</div>
-<p class="result-message centered">Thank you for your message</p>
 
-</form>
-    </body>
-    <script src="app.js"></script>
-    <script>
-        function myFunction() {
-            document.body.classList.add("sent");
-        }
-        </script>
+    <div class="workspace">
+      <section id="directory" class="directory sheet" aria-labelledby="directory-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="directory-heading">My directory</h2>
+            <p id="contacts-count" class="count">0 contacts</p>
+          </div>
+          <button type="button" class="primary" id="add-contact"><span aria-hidden="true">+</span> Add contact</button>
+        </div>
+        <div class="filters">
+          <label class="search-field" for="search">
+            <span aria-hidden="true" class="search-mark"></span>
+            <span class="sr-only">Search contacts</span>
+            <input id="search" type="search" placeholder="Search contacts" autocomplete="off">
+          </label>
+          <button type="button" id="favorites" class="favorite-filter" aria-pressed="false">
+            <span class="star" aria-hidden="true">☆</span> Favorites
+          </button>
+        </div>
+        <div id="directory-list" class="directory-list"></div>
+        <p id="empty" class="empty">Your directory is empty. Add a contact to get started.</p>
+        <p id="directory-status" role="status" class="notice"></p>
+      </section>
+
+      <section id="message" class="letter sheet" aria-labelledby="message-heading">
+        <div class="letter-heading">
+          <h2 id="message-heading">Message <em>Amaan.</em></h2>
+          <span class="stamp" aria-hidden="true"><i></i></span>
+        </div>
+        <p id="delivery-hint" class="hint">Write a note to Amaan.</p>
+        <form id="message-form" method="post" action="./" class="letter-form">
+          <label for="sender-name">Your name
+            <input id="sender-name" name="name" type="text" autocomplete="name" required maxlength="120">
+          </label>
+          <label for="sender-email">Your email
+            <input id="sender-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </label>
+          <label for="body">Message
+            <textarea id="body" name="messege" rows="4" required maxlength="2000"></textarea>
+          </label>
+          <button type="submit" id="send-message" class="primary">Prepare message</button>
+          <p id="message-status" role="status" class="notice"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="editor" class="editor" aria-labelledby="editor-title">
+    <form id="contact-form">
+      <h2 id="editor-title">Add contact</h2>
+      <div class="editor-fields">
+        <label class="full-field" for="name">Name
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" autofocus>
+        </label>
+        <label for="email">Email
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254">
+        </label>
+        <label for="phone">Phone
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="60">
+        </label>
+        <label class="full-field" for="organization">Organization
+          <input id="organization" name="organization" type="text" autocomplete="organization" maxlength="160">
+        </label>
+        <label class="full-field" for="notes">Notes
+          <textarea id="notes" name="notes" rows="3" maxlength="2000"></textarea>
+        </label>
+      </div>
+      <p id="editor-error" role="alert" class="notice"></p>
+      <div class="editor-actions">
+        <button type="button" id="cancel-contact" class="secondary">Cancel</button>
+        <button type="submit" class="primary">Save contact</button>
+      </div>
+    </form>
+  </dialog>
+</body>
 </html>
